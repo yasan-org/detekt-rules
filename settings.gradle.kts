@@ -23,3 +23,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "detekt-rules"
+include(":core")

@@ -1,0 +1,7 @@
+yasan:
+  PlatformSourceSetFileSuffix:
+    active: true
+  TestFunctionNaming:
+    active: true
+  TestGivenWhenThenComments:
+    active: true

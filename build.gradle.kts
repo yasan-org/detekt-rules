@@ -13,6 +13,10 @@ plugins {
     alias(libs.plugins.jetbrains.kotlinx.kover)
 }
 
+dependencies {
+    kover(project(":core"))
+}
+
 allprojects {
     group = "glass.yasan.detekt-rules"
     version = "0.0.1"
