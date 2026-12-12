@@ -1,0 +1,7 @@
+yasan-compose:
+  ComposeHardcodedDisplayString:
+    active: true
+  ModifierArgumentLast:
+    active: true
+  NoPublicMutableComposeState:
+    active: true

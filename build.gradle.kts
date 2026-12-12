@@ -14,6 +14,7 @@ plugins {
 }
 
 dependencies {
+    kover(project(":compose"))
     kover(project(":core"))
 }
 
