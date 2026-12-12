@@ -1,0 +1,70 @@
+name: JVM
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - main
+    paths:
+      - '**/*.kt'
+      - '**/*.kts'
+      - '.github/workflows/jvm.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Assemble
+        run: ./gradlew jar
+
+      - name: Test
+        run: ./gradlew test
+
+      - name: Generate Coverage Report
+        if: ${{ !cancelled() && !contains(github.event.pull_request.labels.*.name, 'dependencies') }}
+        run: ./gradlew koverXmlReport
+
+      - name: Upload Coverage to Codecov
+        if: ${{ !cancelled() && !contains(github.event.pull_request.labels.*.name, 'dependencies') }}
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: ${{ github.repository }}
+          files: build/reports/kover/report.xml
+          fail_ci_if_error: true
+
+      - name: Upload Test Results to Codecov
+        if: ${{ !cancelled() && !contains(github.event.pull_request.labels.*.name, 'dependencies') }}
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: ${{ github.repository }}
+          report_type: test_results
+          files: "**/build/test-results/test/TEST-*.xml"
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: artifacts
+          path: '*/build/libs/*.jar'
+          retention-days: 30

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "assignees": [
+    "yasanglass"
+  ],
+  "reviewers": [
+    "yasanglass"
+  ],
+  "assignAutomerge": true,
+  "timezone": "Europe/Prague",
+  "dependencyDashboardApproval": true,
+  "gitIgnoredAuthors": [
+    "346567311+yasan-glass-bot[bot]@users.noreply.github.com"
+  ],
+  "automerge": true,
+  "automergeStrategy": "squash",
+  "platformAutomerge": false,
+  "vulnerabilityAlerts": {
+    "description": "Security fixes need no approval and skip the shared group: their own pull request, opened at once and merged once CI passes",
+    "groupName": null,
+    "schedule": [],
+    "automerge": true,
+    "addLabels": [
+      "security"
+    ]
+  },
+  "customDatasources": {
+    "jvm-lts-floor": {
+      "description": "Reads the oldest Java LTS still inside its maintenance window, from the Eclipse Temurin end-of-life dates on endoflife.date, as the only release: a library's JVM target moves only once that floor passes it",
+      "defaultRegistryUrlTemplate": "https://endoflife.date/api/eclipse-temurin.json",
+      "format": "json",
+      "transformTemplates": [
+        "{\"releases\": [{\"version\": $string($min($[lts = true and (eol = false or ($type(eol) = \"string\" ? eol > $substring($now(), 0, 10) : false))].$number(cycle)))}]}"
+      ]
+    }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track the JVM bytecode target of the published libraries in the version catalog, which every build file reads; it is the oldest JVM consumers can run them on, so it moves only once the oldest maintained LTS passes it",
+      "managerFilePatterns": [
+        "/(^|/)gradle/libs\\.versions\\.toml$/"
+      ],
+      "matchStrings": [
+        "\\njvm-target-library = \"(?<currentValue>\\d+)\""
+      ],
+      "depNameTemplate": "jvm-target-library",
+      "datasourceTemplate": "custom.jvm-lts-floor",
+      "versioningTemplate": "loose"
+    },
+    {
+      "customType": "regex",
+      "description": "Track the tools the workflows install: a version variable under a renovate comment, and the SHA-256 of its download when the next line holds one",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: versioning=(?<versioning>\\S+))?(?: registryUrl=(?<registryUrl>\\S+))?\\n\\s+\\w+_VERSION: (?<currentValue>\\S+)(?:\\n\\s+\\w+_SHA256: (?<currentDigest>[0-9a-f]{64}))?"
+      ]
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Every update lands in one pull request, opened only once its box is ticked on the Dependency Dashboard and merged once CI passes; last so it overrides the presets' groups",
+      "matchPackageNames": [
+        "*"
+      ],
+      "groupName": "dependencies",
+      "groupSlug": "all",
+      "separateMajorMinor": false,
+      "separateMultipleMajor": false
+    },
+    {
+      "description": "A JVM target bump gets its own box on the Dependency Dashboard and its own pull request, which waits for a person to merge it: it raises the oldest JVM every consumer needs, which CI does not see; after the shared group so it wins",
+      "matchDepNames": [
+        "jvm-target-library"
+      ],
+      "groupName": "JVM target",
+      "groupSlug": "jvm-target",
+      "automerge": false
+    }
+  ]
+}

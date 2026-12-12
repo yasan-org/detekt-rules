@@ -1,0 +1,14 @@
+coverage:
+  status:
+    project: true
+
+component_management:
+  individual_components:
+    - component_id: compose
+      name: ":compose"
+      paths:
+        - "compose/src/**"
+    - component_id: core
+      name: ":core"
+      paths:
+        - "core/src/**"
