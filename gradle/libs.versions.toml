@@ -1,0 +1,21 @@
+[versions]
+detekt = "2.0.0-alpha.8"
+jetbrains-dokka = "2.3.0"
+jetbrains-kotlin = "2.5.0"
+jetbrains-kotlinx-kover = "0.9.11"
+jvm-target-library = "17"
+vanniktech-maven-publish = "0.37.0"
+
+[libraries]
+detekt-api = { module = "dev.detekt:detekt-api", version.ref = "detekt" }
+detekt-test = { module = "dev.detekt:detekt-test", version.ref = "detekt" }
+detekt-test-utils = { module = "dev.detekt:detekt-test-utils", version.ref = "detekt" }
+detekt-utils = { module = "dev.detekt:detekt-utils", version.ref = "detekt" }
+jetbrains-kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "jetbrains-kotlin" }
+
+[plugins]
+detekt = { id = "dev.detekt", version.ref = "detekt" }
+jetbrains-dokka = { id = "org.jetbrains.dokka", version.ref = "jetbrains-dokka" }
+jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "jetbrains-kotlin" }
+jetbrains-kotlinx-kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "jetbrains-kotlinx-kover" }
+vanniktech-maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "vanniktech-maven-publish" }
