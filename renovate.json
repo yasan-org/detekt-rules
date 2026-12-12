@@ -23,8 +23,7 @@
   "automergeStrategy": "squash",
   "platformAutomerge": false,
   "vulnerabilityAlerts": {
-    "description": "Security fixes need no approval and skip the shared group: their own pull request, opened at once and merged once CI passes",
-    "groupName": null,
+    "description": "Security fixes need no approval: their pull request is opened at once and merged once CI passes",
     "schedule": [],
     "automerge": true,
     "addLabels": [
@@ -68,22 +67,10 @@
   ],
   "packageRules": [
     {
-      "description": "Every update lands in one pull request, opened only once its box is ticked on the Dependency Dashboard and merged once CI passes; last so it overrides the presets' groups",
-      "matchPackageNames": [
-        "*"
-      ],
-      "groupName": "dependencies",
-      "groupSlug": "all",
-      "separateMajorMinor": false,
-      "separateMultipleMajor": false
-    },
-    {
-      "description": "A JVM target bump gets its own box on the Dependency Dashboard and its own pull request, which waits for a person to merge it: it raises the oldest JVM every consumer needs, which CI does not see; after the shared group so it wins",
+      "description": "A JVM target bump waits for a person to merge it: it raises the oldest JVM every consumer needs, which CI does not see",
       "matchDepNames": [
         "jvm-target-library"
       ],
-      "groupName": "JVM target",
-      "groupSlug": "jvm-target",
       "automerge": false
     }
   ]
