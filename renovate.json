@@ -67,6 +67,30 @@
   ],
   "packageRules": [
     {
+      "description": "Maven Central rate-limits the hosted app's shared addresses, so read it through Google's mirror; this replaces the repositories read from the Gradle files, so Google Maven, which the build declares too, is listed as well",
+      "matchDatasources": [
+        "maven"
+      ],
+      "registryUrls": [
+        "https://maven-central.storage-download.googleapis.com/maven2/",
+        "https://dl.google.com/android/maven2/"
+      ]
+    },
+    {
+      "description": "Plugins also resolve from the Gradle Plugin Portal, which the build declares under pluginManagement",
+      "matchDatasources": [
+        "maven"
+      ],
+      "matchDepTypes": [
+        "plugin"
+      ],
+      "registryUrls": [
+        "https://maven-central.storage-download.googleapis.com/maven2/",
+        "https://dl.google.com/android/maven2/",
+        "https://plugins.gradle.org/m2/"
+      ]
+    },
+    {
       "description": "A JVM target bump waits for a person to merge it: it raises the oldest JVM every consumer needs, which CI does not see",
       "matchDepNames": [
         "jvm-target-library"
