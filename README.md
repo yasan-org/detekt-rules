@@ -9,3 +9,17 @@
 </p>
 
 Custom [detekt](https://detekt.dev) rules for Kotlin and Compose.
+
+## Rules
+
+### `core`
+
+- **PlatformSourceSetFileSuffix**: files in a platform source set end in its suffix, like `Clock.android.kt`.
+- **TestFunctionNaming**: tests are named `givenX_whenY_thenZ`.
+- **TestGivenWhenThenComments**: tests have `// given`, `// when` and `// then` comments.
+
+### `compose`
+
+- **ComposeHardcodedDisplayString**: no hardcoded text in the UI.
+- **ModifierArgumentLast**: a named `modifier` is the last argument of a call.
+- **NoPublicMutableComposeState**: Compose state can only be changed inside its own class.
